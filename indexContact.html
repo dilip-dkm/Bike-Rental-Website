@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bike Rental Booking</title>
+  <link rel="stylesheet" href="styleContact.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2972/2972185.png" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="left"> D.K.M Bike Rental</div>
+      <div class="right">
+        <ul>
+          <li><a href="#" id="HomeLink">Home</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <div class="contact-container">
+    <form action="https://api.web3forms.com/submit" method="POST" class="contact-left">
+      <input type="hidden" name="access_key" value="2fbd9761-825c-4929-bdd0-ae85a1587b1d" />
+
+      <div class="contact-left-tittle">
+        <span id="element"></span>
+      </div>
+
+      <input type="text" name="name" placeholder="Your Name" class="contact-inputs" required />
+      <input type="number" name="age" placeholder="Your Age" class="contact-inputs" required />
+
+      <div class="contact-inputs radio-group">
+        <label>Do you have a license?</label>
+        <label><input type="radio" name="license" value="Yes" required /> Yes</label>
+        <label><input type="radio" name="license" value="No" required /> No</label>
+      </div>
+
+      <input type="text" name="pickup_place" placeholder="Pickup Place" class="contact-inputs" required />
+      <input type="text" name="destination" placeholder="Destination" class="contact-inputs" required />
+
+      <select name="bike_type" class="contact-inputs" required>
+        <option value="">Select Bike Type</option>
+        <option value="Scooter">Scooter-200Rs/Hr</option>
+        <option value="Sports">Sports-300Rs/Hr</option>
+        <option value="Cruiser">Cruiser-400Rs\Hr</option>
+        <option value="Adventure">Adventure-450Rs/Hr</option>
+      </select>
+
+      <input type="text" name="rental_duration" placeholder="Rental Duration (e.g. 2 Days)" class="contact-inputs" required />
+      <textarea name="message" placeholder="Additional Notes (optional)" class="contact-inputs"></textarea>
+
+      <button type="submit">Book Now</button>
+    </form>
+  </div>
+
+  <script src="scriptContact.js"></script>
+</body>
+</html>

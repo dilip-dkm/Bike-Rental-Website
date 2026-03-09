@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book Your Ride</title>
+  <link rel="stylesheet" href="booking.css" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Home Button -->
+  <a href="index.html" class="home-btn">
+    <i class="ri-home-4-line"></i> Home
+  </a>
+
+  <div class="booking-wrapper">
+    <div class="form-box">
+      <h2><i class="ri-motorbike-line"></i> Book Your Bike</h2>
+      <form id="bookingForm">
+        <div class="input-group">
+          <label for="name"><i class="ri-user-line"></i> Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required />
+        </div>
+
+        <div class="input-group">
+          <label for="age"><i class="ri-user-settings-line"></i> Age</label>
+          <input type="number" id="age" name="age" min="18" required />
+        </div>
+
+        <div class="input-group">
+          <label for="license"><i class="ri-id-card-line"></i> License</label>
+          <select id="license" name="license" required>
+            <option value="">Select</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="pickup"><i class="ri-map-pin-line"></i> Pickup Place</label>
+          <input type="text" id="pickup" name="pickup" required />
+        </div>
+
+        <div class="input-group">
+          <label for="destination"><i class="ri-road-map-line"></i> Destination</label>
+          <input type="text" id="destination" name="destination" required />
+        </div>
+
+        <button type="submit" class="book-btn">Confirm Booking</button>
+        <p class="confirmation" id="confirmationMsg"></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const data = {
+        name: document.getElementById('name').value,
+        age: document.getElementById('age').value,
+        license: document.getElementById('license').value,
+        pickup: document.getElementById('pickup').value,
+        destination: document.getElementById('destination').value
+      };
+
+      localStorage.setItem("bikeBooking", JSON.stringify(data));
+
+      // Show confirmation
+      const msg = document.getElementById("confirmationMsg");
+      msg.innerText = "✅ Booking Confirmed!";
+      msg.style.color = "green";
+    });
+  </script>
+
+</body>
+</html>
